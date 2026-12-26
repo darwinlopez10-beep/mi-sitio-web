@@ -1,27 +1,269 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soporte y Políticas - Aplicaciones</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; color: #333; }
-        h1 { color: #0066cc; }
-        .section { margin-bottom: 30px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lopez Digital Media — Apps, Webs y Soporte</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #141923;
+      --muted: #526071;
+      --accent: #1d4ed8;
+      --accent-2: #0ea5e9;
+      --border: #e2e8f0;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+    .links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .links a:hover { color: var(--accent); }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 28px;
+      margin-bottom: 32px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+    .hero p { margin: 0; color: #dbeafe; max-width: 720px; }
+    h2.section-title { margin: 32px 0 14px; font-size: 1.35rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .changelog, .legal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 16px;
+    }
+    .changelog ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .legal h3 { margin: 18px 0 6px; color: #0066cc; }
+    .legal h3:first-of-type { margin-top: 8px; }
+  </style>
 </head>
 <body>
-    <h1>Centro de Soporte y Políticas</h1>
-    <p>Bienvenido. Esta es la página oficial de soporte para nuestras aplicaciones de entretenimiento disponibles en Google Play.</p>
-    
-    <div class="section">
-        <h2>Contacto y Soporte</h2>
-        <p>Si necesitas ayuda o tienes alguna duda sobre nuestras aplicaciones, puedes escribirnos directamente a nuestro correo de contacto.</p>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">Lopez Digital Media</a>
+      <nav class="links">
+        <a href="#apps" data-i18n="navApps">Apps &amp; Webs</a>
+        <a href="#updates" data-i18n="navUpdates">Novedades</a>
+        <a href="#legal" data-i18n="navLegal">Soporte y Políticas</a>
+        <button class="lang-btn" id="langToggle" type="button">ES | EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Aplicaciones y herramientas web gratuitas por lanzamiento</h1>
+      <p data-i18n="heroDesc">
+        Explora mis proyectos en fase inicial. Acceso gratuito por tiempo limitado mientras reunimos comentarios; los planes y precios futuros se anunciarán con antelación.
+      </p>
+    </section>
+
+    <h2 class="section-title" id="apps" data-i18n="appsTitle">Catálogo de proyectos</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="badge" data-i18n="badgeFree">Gratis por tiempo limitado</span>
+          <h3>Mesa &amp; Dominó - Anotador</h3>
+          <p data-i18n="descDomino">Anotador para partidas de dominó con soporte multiidioma, fondos y controles.</p>
+        </div>
+        <a class="btn" href="#legal" data-i18n="ctaPlay">Ver en Google Play</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge" data-i18n="badgeFree">Gratis por tiempo limitado</span>
+          <h3>Organizador de Eventos</h3>
+          <p data-i18n="descEvents">Planificador de eventos e invitaciones digitales con acceso por cuenta.</p>
+        </div>
+        <a class="btn" href="#legal" data-i18n="ctaOpen">Abrir web</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge" data-i18n="badgeFree">Gratis por tiempo limitado</span>
+          <h3>TurnoGeo</h3>
+          <p data-i18n="descTurno">Control de asistencia y geocercas con reportes y exportación de horarios.</p>
+        </div>
+        <a class="btn" href="#legal" data-i18n="ctaOpen">Abrir web</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge" data-i18n="badgeFree">Gratis por tiempo limitado</span>
+          <h3>López Media Cast</h3>
+          <p data-i18n="descCast">Reproductor multimedia y presentaciones con control remoto.</p>
+        </div>
+        <a class="btn" href="#legal" data-i18n="ctaOpen">Abrir web</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge" data-i18n="badgeFree">Gratis por tiempo limitado</span>
+          <h3>DL Mix Master</h3>
+          <p data-i18n="descMix">Consola web de mezcla de audio con transiciones y reproducción automática.</p>
+        </div>
+        <a class="btn" href="#legal" data-i18n="ctaOpen">Abrir web</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge" data-i18n="badgeFree">Gratis por tiempo limitado</span>
+          <h3>Karaoke Pro</h3>
+          <p data-i18n="descKaraoke">Reproductor web para sesiones de karaoke y control desde el móvil.</p>
+        </div>
+        <a class="btn" href="#legal" data-i18n="ctaOpen">Abrir web</a>
+      </article>
     </div>
 
-    <div class="section">
-        <h2>Política de Privacidad</h2>
-        <p>Nuestras aplicaciones respetan la privacidad del usuario. No recopilamos ni compartimos información personal de ningún tipo sin la autorización explícita del usuario.</p>
-    </div>
+    <h2 class="section-title" id="updates" data-i18n="updatesTitle">Bitácora / Novedades</h2>
+    <section class="changelog">
+      <ul>
+        <li data-i18n="upd1">Portal unificado habilitado con acceso gratuito de lanzamiento y enlaces legales intactos.</li>
+        <li data-i18n="upd2">Preparación de cuentas y estructura para futuros planes opcionales.</li>
+      </ul>
+    </section>
+
+    <h2 class="section-title" id="legal">Centro de Soporte y Políticas</h2>
+    <section class="legal">
+      <p>Bienvenido. Esta es la página oficial de soporte para nuestras aplicaciones de entretenimiento disponibles en Google Play.</p>
+      <h3>Contacto y Soporte</h3>
+      <p>Si necesitas ayuda o tienes alguna duda sobre nuestras aplicaciones, puedes escribirnos directamente a nuestro correo de contacto.</p>
+      <h3>Política de Privacidad</h3>
+      <p>Nuestras aplicaciones respetan la privacidad del usuario. No recopilamos ni compartimos información personal de ningún tipo sin la autorización explícita del usuario.</p>
+    </section>
+  </main>
+
+  <script>
+    const dict = {
+      en: {
+        navApps: "Apps & Webs",
+        navUpdates: "Updates",
+        navLegal: "Support & Policies",
+        heroTitle: "Free launch apps and web tools",
+        heroDesc: "Explore my early-stage projects. Free access for a limited time while gathering feedback; future plans and pricing will be announced in advance.",
+        appsTitle: "Project catalog",
+        badgeFree: "Free for a limited time",
+        descDomino: "Domino scorekeeper with multi-language support, backgrounds, and controls.",
+        descEvents: "Event planner and digital invitations with account-based access.",
+        descTurno: "Time tracking and geofencing with timesheet exports.",
+        descCast: "Media and presentation player with remote control.",
+        descMix: "Browser audio mixer with transitions and auto-play.",
+        descKaraoke: "Web karaoke player with mobile control.",
+        ctaPlay: "View on Google Play",
+        ctaOpen: "Open web",
+        updatesTitle: "Changelog / Updates",
+        upd1: "Unified hub launched with free introductory access and legal sections preserved.",
+        upd2: "Account architecture prepared for future optional plans."
+      },
+      es: {
+        navApps: "Apps & Webs",
+        navUpdates: "Novedades",
+        navLegal: "Soporte y Políticas",
+        heroTitle: "Aplicaciones y herramientas web gratuitas por lanzamiento",
+        heroDesc: "Explora mis proyectos en fase inicial. Acceso gratuito por tiempo limitado mientras reunimos comentarios; los planes y precios futuros se anunciarán con antelación.",
+        appsTitle: "Catálogo de proyectos",
+        badgeFree: "Gratis por tiempo limitado",
+        descDomino: "Anotador para partidas de dominó con soporte multiidioma, fondos y controles.",
+        descEvents: "Planificador de eventos e invitaciones digitales con acceso por cuenta.",
+        descTurno: "Control de asistencia y geocercas con reportes y exportación de horarios.",
+        descCast: "Reproductor multimedia y presentaciones con control remoto.",
+        descMix: "Consola web de mezcla de audio con transiciones y reproducción automática.",
+        descKaraoke: "Reproductor web para sesiones de karaoke y control desde el móvil.",
+        ctaPlay: "Ver en Google Play",
+        ctaOpen: "Abrir web",
+        updatesTitle: "Bitácora / Novedades",
+        upd1: "Portal unificado habilitado con acceso gratuito de lanzamiento y enlaces legales intactos.",
+        upd2: "Preparación de cuentas y estructura para futuros planes opcionales."
+      }
+    };
+    let lang = "es";
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[lang][key]) el.textContent = dict[lang][key];
+      });
+    });
+  </script>
 </body>
 </html>
